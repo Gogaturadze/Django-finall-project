@@ -1,0 +1,324 @@
+.profile-page {
+  padding: 40px 0;
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* HEADER CARD */
+  .profile-header {
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 40px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+    .avatar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+
+      .avatar,
+      .placeholder {
+        width: 95px;
+        height: 95px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #e5e5e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 26px;
+        font-weight: 600;
+        color: #555;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      }
+
+      .change-img-btn {
+        padding: 6px 16px;
+        background: #000;
+        color: #fff;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.25s ease;
+
+        &:hover {
+          background: #33b249;
+          transform: translateY(-2px);
+        }
+      }
+
+      #avatarForm {
+        width: 100%;
+        max-width: 220px;
+        padding: 14px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        animation: fadeIn 0.25s ease;
+
+        .avatar-input {
+            width:100%;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid #ddd;
+          background: #fafafa;
+          font-size: 13px;
+          cursor: pointer;
+          transition: 0.25s ease;
+
+          &:hover {
+            border-color: #33b249;
+          }
+        }
+
+        .save-avatar-btn {
+          padding: 8px 16px;
+          background: #33b249;
+          color: #fff;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 13px;
+          font-weight: 600;
+          transition: 0.25s ease;
+          box-shadow: 0 3px 10px rgba(51,178,73,0.35);
+
+          &:hover {
+            background: #28a03d;
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+
+    .profile-info {
+      h2 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 4px 0;
+        color: #666;
+        font-size: 15px;
+      }
+    }
+  }
+
+  /* PROFILE CARDS */
+  .profile-card {
+    max-width: 600px;
+    width: 100%;
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 30px;
+
+    h3 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .row {
+      display: flex;
+      margin-bottom: 12px;
+
+      .label {
+        width: 150px;
+        font-weight: 600;
+        color: #444;
+      }
+
+      .value {
+        color: #222;
+      }
+    }
+  }
+}
+
+/* EDIT BUTTON */
+.edit-btn-wrapper {
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.edit-btn {
+  padding: 10px 26px;
+  background: linear-gradient(135deg, #000, #222);
+  color: #fff;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: #33b249;
+    box-shadow: 0 6px 16px rgba(51,178,73,0.35);
+    transform: translateY(-2px);
+  }
+}
+
+/* EDIT FORM */
+#editSection {
+  max-width: 600px;
+  width: 100%;
+  margin-top: 25px;
+  animation: fadeIn 0.35s ease;
+}
+
+.profile-card form {
+  margin-top: 10px;
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #444;
+      font-size: 14px;
+    }
+
+    input {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+      &:focus {
+        border-color: #33b249;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(51,178,73,0.25);
+        outline: none;
+      }
+    }
+  }
+
+  .save-btn {
+    padding: 12px 26px;
+    background: #33b249;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 12px rgba(51,178,73,0.35);
+
+    &:hover {
+      background: #28a03d;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.orders-card {
+    margin-top: 40px;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background: #fafafa;
+    transition: 0.2s ease;
+}
+
+.order-box:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.order-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-id {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.order-date {
+    font-size: 14px;
+    color: #777;
+}
+
+.order-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.order-total {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.order-view-btn {
+    padding: 8px 16px;
+    background: black;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.order-view-btn:hover {
+    background: #333;
+}
+
+.no-orders {
+    color: #777;
+    padding: 10px 0;
+}
+

@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+<div class="banner-content">
+  <div class="container banner-box">
+
+    <div class="banner-left">
+      <h3>Pro.Beyond.</h3>
+      <h2>IPhone 15 Pro</h2>
+      <p>Created to change everything for the better. For everyone</p>
+
+      <a href="/products/" class="shop-btn type1">Shop Now</a>
+    </div>
+
+    <div class="banner-right">
+      <div>
+        <img src="{% static 'images/banner-img.png' %}" alt="banner-img">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!--small banners-->
+
+<div class="small-banners">
+
+  <!-- LEFT SIDE -->
+  <div class="left-side-small-banner">
+
+    <!-- TOP SMALL BANNER -->
+    <div class="top-small-banner">
+      <div>
+        <img src="{% static 'images/small-banners/top-small-banner.png' %}" alt="banner-img">
+      </div>
+      <div>
+        <h3>Playstation 5</h3>
+        <p>
+          Incredibly powerful CPUs, GPUs, and an SSD with integrated I/O will
+          redefine your PlayStation experience.
+        </p>
+      </div>
+    </div>
+
+    <!-- BOTTOM SMALL BANNERS -->
+    <div class="bottom-small-banners">
+
+      <div class="bottom-small-banner">
+        <div>
+          <img src="{% static 'images/small-banners/small-banner-bottom-1.png' %}" alt="banner-img">
+        </div>
+        <div>
+          <h4>Apple Vision <span>Pro</span></h4>
+          <p>An immersive way to experience entertainment</p>
+        </div>
+      </div>
+
+      <div class="bottom-small-banner banner-2">
+        <div>
+          <img src="{% static 'images/small-banners/small-banner-bottom-2.png' %}" alt="banner-img">
+        </div>
+        <div>
+          <h4>Apple AirPods <span>Max</span></h4>
+          <p>Computational audio. Listen, it's powerful</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right-side-small-banner">
+    <div>
+      <h2>Macbook Air</h2>
+      <p>
+        The new 15‑inch MacBook Air makes room for more of what you love with a
+        spacious Liquid Retina display.
+      </p>
+
+      <a href="/products/" class="shop-btn type2">Shop Now</a>
+    </div>
+
+    <div>
+      <img src="{% static 'images/small-banners/right-side-big-banner.png' %}" alt="banner-img">
+    </div>
+  </div>
+
+</div>
+<!--category-->
+<div class="category-container">
+  <div class="container">
+    <h2 class="category-title">Browse By Category</h2>
+
+    <div class="category-grid">
+
+      <a href="/products/category/phones/" class="category-card">
+        <img src="{% static 'images/categoryIcon/Phones.png' %}" alt="Phones">
+        <h5>Phones</h5>
+      </a>
+
+      <a href="/products/category/computers/" class="category-card">
+        <img src="{% static 'images/categoryIcon/Computers.png' %}" alt="Computers">
+        <h5>Computers</h5>
+      </a>
+
+      <a href="/products/category/cameras/" class="category-card">
+        <img src="{% static 'images/categoryIcon/Cameras.png' %}" alt="Cameras">
+        <h5>Cameras</h5>
+      </a>
+
+      <a href="/products/category/headphones/" class="category-card">
+        <img src="{% static 'images/categoryIcon/Headphones.png' %}" alt="Headphones">
+        <h5>Headphones</h5>
+      </a>
+
+      <a href="/products/category/smart-watches/" class="category-card">
+        <img src="{% static 'images/categoryIcon/Smart Watches.png' %}" alt="Smart Watches">
+        <h5>Smart Watches</h5>
+      </a>
+
+      <a href="/products/category/gaming/" class="category-card">
+        <img src="{% static 'images/categoryIcon/Gaming.png' %}" alt="Gaming">
+        <h5>Gaming</h5>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!--products-->
+<div class="home-products-section">
+  <div class="container">
+    <h2>Products</h2>
+
+<div class="product-grid">
+  {% for product in products %}
+    {% include 'products/_product_card.html' with product=product favorite_ids=favorite_ids %}
+  {% endfor %}
+</div>
+  </div>
+</div>
+
+
+{% endblock %}

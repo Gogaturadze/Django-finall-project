@@ -1,0 +1,89 @@
+{% load static %}
+
+<header>
+  <div class="container">
+
+    <!-- LOGO -->
+    <a class="logo-box" href="{% url 'home' %}">
+      <img src="{% static 'images/STLOGO.png' %}" alt="STLOGO">
+    </a>
+
+    <!-- SEARCH BOX -->
+    <div class="search-box">
+      <img src="{% static 'images/navIcon/searchIcon.png' %}" alt="search-icon">
+
+      <form method="GET" action="{% url 'search' %}">
+        <input type="text" name="q" placeholder="Search">
+      </form>
+
+      {% if search_results %}
+      <div class="search-results-container">
+        <ul class="search-results">
+          {% for product in search_results %}
+          <li>
+            <a href="{% url 'product_detail' product.id %}">{{ product.title }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- NAV LINKS -->
+    <div class="nav-box">
+      <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'contact' %}">Contact</a>
+      </nav>
+    </div>
+
+    <!-- FAVORITES / CART / USER -->
+    <div class="favcart-box">
+
+      {% if user.is_authenticated %}
+      <!-- FAVORITES -->
+      <a href="{% url 'favorites' %}">
+        <img src="{% static 'images/navIcon/Favorites.png' %}" alt="Favorites">
+        {% if favorite_count > 0 %}
+        <span class="fav-count">{{ favorite_count }}</span>
+        {% endif %}
+      </a>
+
+      <!-- CART -->
+      <div class="cart-box">
+        <a href="{% url 'cart' %}">
+          <img src="{% static 'images/navIcon/Cart1.png' %}" alt="Cart">
+        </a>
+
+        {% if cart_count > 0 %}
+        <div class="cartQuantity">{{ cart_count }}</div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <!-- USER DROPDOWN -->
+      <div class="user-logo">
+        <img src="{% static 'images/navIcon/User.png' %}" alt="User Logo">
+
+        <div class="dropdown-menu">
+
+          {% if user.is_authenticated %}
+          <ul>
+            <li><a href="{% url 'profile' %}">My Profile</a></li>
+            <li><a href="{% url 'logout' %}">Sign Out</a></li>
+          </ul>
+
+          {% else %}
+          <ul>
+            <li><a href="{% url 'register' %}">Register</a></li>
+            <li><a href="{% url 'login' %}">Sign In</a></li>
+          </ul>
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>

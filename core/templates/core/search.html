@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+
+  <h2 style="margin-bottom: 24px;">
+    Search results{% if query %} for: <span style="color:#33b249;">{{ query }}</span>{% endif %}
+  </h2>
+
+  {% if results %}
+    <div class="product-grid">
+      {% for product in results %}
+        {% include "products/_product_card.html" with product=product favorite_ids=favorite_ids %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No products found.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

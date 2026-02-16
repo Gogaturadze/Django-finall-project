@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="login-page">
+
+  <div class="line"></div>
+
+  <section>
+    <div class="container">
+      <h1>Login</h1>
+
+      {% if error %}
+        <p class="error-text">{{ error }}</p>
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-fields">
+          <p>
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+          </p>
+
+          <p>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+          </p>
+        </div>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <div class="login-links">
+        <a href="{% url 'register' %}">Don't have an account? Register</a>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+{% endblock %}

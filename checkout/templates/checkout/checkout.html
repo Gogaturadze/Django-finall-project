@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="line"></div>
+
+<section class="payment-section">
+  <div class="container">
+
+    <!-- LEFT SIDE: SUMMARY -->
+    <div class="payment-left-side">
+      <h3>Summary</h3>
+
+      <!-- ITEMS LIST -->
+      <div class="card-list">
+        {% for item in items %}
+        <div class="item">
+          <div class="item-img">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}">
+            <div class="item-title">
+              <h4>{{ item.product.title }}</h4>
+            </div>
+          </div>
+
+          <div class="item-price">
+            <h4>${{ item.subtotal }}</h4>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- SHIPPING ADDRESS -->
+      <div class="shipping">
+        <h5>Address</h5>
+        <h4>{{ profile.address }}</h4>
+      </div>
+
+      <!-- SHIPPING METHOD -->
+      <div class="ship-method">
+        <h5>Shipment method</h5>
+        <h4>{{ shipping_method }}</h4>
+      </div>
+
+      <!-- TOTALS -->
+      <div class="total">
+        <div>
+          <h3>Subtotal</h3>
+          <h3>${{ subtotal }}</h3>
+        </div>
+
+        <div>
+          <h5>Estimated Tax</h5>
+          <h3>${{ tax }}</h3>
+        </div>
+
+        <div>
+          <h5>Estimated Shipping & Handling</h5>
+          <h3>${{ shipping_cost }}</h3>
+        </div>
+
+        <div>
+          <h3>Total</h3>
+          <h3>${{ total }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: PAYMENT -->
+    <div class="payment-right-side">
+      <h3>Payment</h3>
+
+      <div class="pay-box">
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <!-- PAYMENT METHOD -->
+          <div class="payment-method-box">
+            <h4>Select Payment Method</h4>
+
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment_method" value="card" checked>
+                <span>Credit / Debit Card</span>
+              </label>
+
+              <label class="payment-option">
+                <input type="radio" name="payment_method" value="paypal">
+                <span>PayPal</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- BUY BUTTON (unchanged) -->
+          <button type="submit" class="buy-btn">Buy Now</button>
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

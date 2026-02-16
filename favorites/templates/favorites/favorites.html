@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="favorites-section">
+  <div class="container">
+
+    <h2 class="favorites-title">Your Favorites</h2>
+
+    {% if items %}
+      <div class="favorites-grid">
+
+        {% for fav in items %}
+        <div class="card">
+
+          <!-- Remove from favorites -->
+          <a href="{% url 'remove_from_favorites' fav.product.id %}" class="fav active">
+            <svg class="svg-icon" width="32" height="32" viewBox="0 0 32 32">
+              <path d="M5.93415 18.5443L15.3152 27.3569C15.6397 27.6616 15.8019 27.814 15.9999 27.814C16.1979 27.814 16.3602 27.6616 16.6846 27.3569L26.0657 18.5443C28.6739 16.0942 28.9907 12.0622 26.797 9.2348L26.3845 8.70316C23.7603 5.32081 18.4928 5.88806 16.6488 9.75157C16.3883 10.2973 15.6115 10.2973 15.351 9.75157C13.5071 5.88806 8.23955 5.32081 5.61531 8.70316L5.20284 9.2348C3.00918 12.0622 3.32592 16.0942 5.93415 18.5443Z"
+                stroke="red" fill="red"/>
+            </svg>
+          </a>
+
+          <img src="{{ fav.product.image.url }}" alt="{{ fav.product.title }}">
+
+          <div>
+            <a href="/products/{{ fav.product.id }}/">{{ fav.product.title }}</a>
+
+            <h2>${{ fav.product.current_price }}</h2>
+
+            {% if fav.product.previous_price %}
+              <span>${{ fav.product.previous_price }}</span>
+            {% endif %}
+
+            <a href="{% url 'add_to_cart' fav.product.id %}" class="add-cart-btn">Add to Cart</a>
+          </div>
+
+        </div>
+        {% endfor %}
+
+      </div>
+
+    {% else %}
+      <p class="empty-message">You have no favorite items yet.</p>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

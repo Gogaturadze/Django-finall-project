@@ -1,0 +1,44 @@
+.search-page {
+  padding: 40px 0;
+
+  .search-header {
+    margin-bottom: 32px;
+
+    h2 {
+      font-size: 28px;
+      font-weight: 600;
+
+      span {
+        color: #33b249;
+      }
+    }
+  }
+
+  .no-results-box {
+    text-align: center;
+    margin-top: 60px;
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #777;
+      margin-bottom: 24px;
+    }
+
+    .browse-btn {
+      padding: 12px 32px;
+      background: #000;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+
+      &:hover {
+        background: #33b249;
+      }
+    }
+  }
+}

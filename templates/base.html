@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SparkTech</title>
+
+    <!-- Compile SCSS -->
+    {% load static sass_tags %}
+    <link rel="stylesheet" href="{% sass_src 'scss/main.scss' %}">
+    <link rel="icon" href="{% static 'images/favicon.ico' %}">
+
+
+</head>
+<body>
+
+    {% include 'partials/navbar.html' %}
+
+    {% block content %}{% endblock %}
+
+    {% include 'partials/footer.html' %}
+
+
+{% if messages %}
+<div id="popup-message" class="popup">
+    {% for message in messages %}
+        <div class="popup-content {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+    const popup = document.getElementById("popup-message");
+    if (popup) {
+        popup.style.display = "block";
+        setTimeout(() => {
+            popup.style.opacity = "0";
+            setTimeout(() => popup.remove(), 300);
+        }, 2500);
+    }
+</script>
+{% endif %}
+
+</body>
+</html>

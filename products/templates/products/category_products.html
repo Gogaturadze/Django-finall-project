@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="home-products-section category-products">
+  <div class="container">
+
+    <h2 class="category-title">
+      {{ category.name }}
+    </h2>
+
+    {% if products %}
+      <div class="product-grid">
+        {% for product in products %}
+          {% include "products/_product_card.html" with product=product favorite_ids=favorite_ids %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="no-results">
+        <h3>No products in this category</h3>
+        <a href="/products/" class="browse-btn">Browse All Products</a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+@import "navbar";
+@import "footer";
+@import "product_card";
+@import "product_detail";
+@import "about";
+@import "contact";
+@import "home-page";
+@import "small-banners";
+@import "category";
+@import "registration";
+@import "login";
+@import "cart";
+@import "favorites";
+@import "category_page";
+@import "profile-page";
+@import "shipping-page";
+@import "payment-page";
+@import "search-page";
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+body {
+  background-color: #ffffff;
+}
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.home-products-section{
+h2{
+        padding-top: 32px;
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0.01em;
+    color: #000;}
+
+}
+
+
+
+

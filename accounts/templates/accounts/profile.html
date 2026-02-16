@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-page">
+  <div class="container">
+
+    <div class="profile-header">
+<!--      <div class="avatar-wrapper">-->
+<!--        {% if profile.avatar %}-->
+<!--          <img src="{{ profile.avatar.url }}" class="avatar" alt="Avatar">-->
+<!--        {% else %}-->
+<!--          <div class="avatar placeholder">GT</div>-->
+<!--        {% endif %}-->
+<!--      </div>-->
+        <div class="avatar-wrapper">
+  {% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" class="avatar" alt="Avatar">
+  {% else %}
+    <div class="avatar placeholder" style="text-transform: uppercase; color: #358b78;">
+{{ profile.first_name|first }}{{ profile.last_name|first }}
+    </div>
+  {% endif %}
+
+  <button id="changeImageBtn" class="change-img-btn">Change Image</button>
+
+<form method="POST" enctype="multipart/form-data" id="avatarForm" style="display:none;">
+    {% csrf_token %}
+    <input type="hidden" name="form_type" value="avatar">
+    <input type="file" name="avatar" accept="image/*" class="avatar-input">
+    <button type="submit" class="save-avatar-btn">Upload</button>
+</form>
+</div>
+
+
+      <div class="profile-info">
+        <h2>{{ profile.first_name }} {{ profile.last_name }}</h2>
+      </div>
+    </div>
+
+    <!-- READ-ONLY PERSONAL INFO -->
+    <div class="profile-card">
+      <h3>Personal Information</h3>
+
+      <div class="row"><span class="label">First Name:</span><span class="value">{{ profile.first_name }}</span></div>
+      <div class="row"><span class="label">Last Name:</span><span class="value">{{ profile.last_name }}</span></div>
+      <div class="row"><span class="label">Gender:</span><span class="value">{{ profile.gender }}</span></div>
+      <div class="row"><span class="label">Phone:</span><span class="value">{{ profile.phone }}</span></div>
+    </div>
+
+    <!-- READ-ONLY SHIPPING INFO -->
+    <div class="profile-card">
+      <h3>Shipping Address</h3>
+
+      <div class="row"><span class="label">Address:</span><span class="value">{{ profile.address }}</span></div>
+      <div class="row"><span class="label">Zip Code:</span><span class="value">{{ profile.zipcode }}</span></div>
+    </div>
+
+<!--      orders-->
+     <div class="profile-card orders-card">
+  <h3>My Orders</h3>
+
+  {% if orders %}
+    <div class="orders-list">
+      {% for order in orders %}
+        <div class="order-box">
+          <div class="order-left">
+            <p class="order-id">Order #{{ order.id }}</p>
+            <p class="order-date">{{ order.created_at|date:"M d, Y" }}</p>
+          </div>
+
+          <div class="order-right">
+            <p class="order-total">${{ order.total }}</p>
+            <a href="{% url 'order_detail' order.id %}" class="order-view-btn">View</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-orders">You have no orders yet.</p>
+  {% endif %}
+</div>
+
+
+
+    <!-- EDIT BUTTON (BOTTOM RIGHT) -->
+    <div class="edit-btn-wrapper">
+      <button id="editBtn" class="edit-btn">Edit Profile</button>
+    </div>
+
+    <!-- EDITABLE FORM (HIDDEN UNTIL CLICK) -->
+    <div class="profile-card" id="editSection" style="display:none;">
+      <h3>Edit Contact & Address</h3>
+
+     <form method="POST" id="profileForm">
+    {% csrf_token %}
+    <input type="hidden" name="form_type" value="profile">
+
+    <div class="form-row">
+      <label>Phone</label>
+      <input type="text" name="phone" value="{{ profile.phone }}">
+    </div>
+
+    <div class="form-row">
+      <label>Address</label>
+      <input type="text" name="address" value="{{ profile.address }}">
+    </div>
+
+    <div class="form-row">
+      <label>Zip Code</label>
+      <input type="text" name="zipcode" value="{{ profile.zipcode }}">
+    </div>
+
+    <button type="submit" class="save-btn">Save Changes</button>
+</form>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("editBtn").addEventListener("click", function () {
+    document.getElementById("editSection").style.display = "block";
+    this.style.display = "none";
+});
+</script>
+<script>
+document.getElementById("changeImageBtn").addEventListener("click", function () {
+    document.getElementById("avatarForm").style.display = "flex";
+    this.style.display = "none";
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="product-grid">
+      {% for product in products %}
+        {% include 'products/_product_card.html' with product=product favorite_ids=favorite_ids %}
+      {% endfor %}
+    </div>
+{% endblock %}

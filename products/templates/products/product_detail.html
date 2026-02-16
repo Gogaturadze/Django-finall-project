@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="line"></div>
+
+<section>
+  <div class="container review-box">
+
+    <!-- PRODUCT IMAGE -->
+    <div class="product-img">
+      <img src="{{ product.image.url }}" alt="{{ product.title }}">
+    </div>
+
+    <!-- PRODUCT INFO -->
+    <div class="item-detail">
+
+      <!-- TITLE + PRICE -->
+      <div class="item-name">
+        <h2>{{ product.title }}</h2>
+
+        <div>
+          <h4>${{ product.current_price }}</h4>
+
+          {% if product.previous_price %}
+            <span>${{ product.previous_price }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- COLOR -->
+      {% if specs %}
+      <div class="color">
+        <h5>Select color :</h5>
+        <div>
+          <a></a>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="info-gaps">
+
+        <!-- MEMORY -->
+        {% if specs %}
+        <div class="memory-size">
+          <a disabled>{{ specs.storage }}</a>
+        </div>
+        {% endif %}
+
+        <!-- SPECIFICATIONS -->
+        {% if specs %}
+        <div class="manufactory-box">
+
+          <div class="product-info">
+            <div>
+              <img src="{% static 'images/itemDetail/Screensize.png' %}" alt="screen size">
+            </div>
+            <div>
+              <h5>Screen Size</h5>
+              <h4>{{ specs.screen_size }}</h4>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <img src="{% static 'images/itemDetail/CPU.png' %}" alt="CPU">
+            </div>
+            <div>
+              <h5>CPU</h5>
+              <h4>{{ specs.cpu }}</h4>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <img src="{% static 'images/itemDetail/Cores.png' %}" alt="Number of Cores">
+            </div>
+            <div>
+              <h5>Number of Cores</h5>
+              <h4>{{ specs.cores }}</h4>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <img src="{% static 'images/itemDetail/camera.png' %}" alt="Main Camera">
+            </div>
+            <div>
+              <h5>Main camera</h5>
+              <h4>{{ specs.main_camera }}</h4>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <img src="{% static 'images/itemDetail/frontCamera.png' %}" alt="Front-camera">
+            </div>
+            <div>
+              <h5>Front-camera</h5>
+              <h4>{{ specs.selfie_camera }}</h4>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <img src="{% static 'images/itemDetail/batteryIcon.png' %}" alt="Battery">
+            </div>
+            <div>
+              <h5>Battery capacity</h5>
+              <h4>{{ specs.battery }}</h4>
+            </div>
+          </div>
+
+        </div>
+        {% endif %}
+
+        <!-- DESCRIPTION -->
+        <div class="review">
+          <p>{{ product.description }}</p>
+        </div>
+
+<div class="action-btns">
+    <a href="{% url 'add_to_favorites' product.id %}" class="wishlist-btn">Add to Wishlist</a>
+
+    {% if product.stock > 0 %}
+        <a href="{% url 'add_to_cart' product.id %}" class="cart-btn">Add to Cart</a>
+    {% else %}
+        <a class="cart-btn disabled">Out of Stock</a>
+    {% endif %}
+</div>
+
+
+        <!-- FEATURES -->
+        <div class="features">
+
+          <div class="feature-item">
+            <div class="features-img">
+              <img src="{% static 'images/itemDetail/delivery.png' %}" alt="delivery">
+            </div>
+            <div>
+              <h5>Free Delivery</h5>
+              <h4>1-2 day</h4>
+            </div>
+          </div>
+
+<div class="feature-item">
+    <div class="features-img">
+        {% if product.stock > 0 %}
+            <img src="{% static 'images/itemDetail/stock.png' %}" alt="In Stock">
+        {% else %}
+            <img src="{% static 'images/itemDetail/outofstock.png' %}" alt="Out of Stock">
+        {% endif %}
+    </div>
+
+    <div>
+        {% if product.stock > 0 %}
+            <h5 class="in-stock">In Stock</h5>
+        {% else %}
+            <h5 class="out-of-stock">Out of Stock</h5>
+        {% endif %}
+    </div>
+</div>
+
+
+
+          <div class="feature-item">
+            <div class="features-img">
+              <img src="{% static 'images/itemDetail/verify.png' %}" alt="Guaranteed">
+            </div>
+            <div>
+              <h5>Guaranteed</h5>
+              <h4>12 months</h4>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ⭐ REVIEWS SECTION -->
+<section class="reviews-section">
+    <div class="container">
+
+        <h3>Reviews</h3>
+
+        <!-- ⭐ FLEX WRAPPER -->
+        <div class="reviews-flex">
+
+            <!-- ⭐ Average Rating -->
+            <div class="average-rating-box">
+                <h2>{{ avg_rating }}</h2>
+
+                <div class="avg-stars">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= avg_rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <p>Based on {{ review_count }} reviews</p>
+            </div>
+
+            <!-- ⭐ Review Form -->
+            {% if user.is_authenticated %}
+            <form method="POST" class="review-form">
+                {% csrf_token %}
+                <input type="hidden" name="type" value="review">
+
+                <label for="rating">Rating:</label>
+                <select name="rating" id="rating" required>
+                    <option value="5">Excellent ★★★★★</option>
+                    <option value="4">Good ★★★★☆</option>
+                    <option value="3">Average ★★★☆☆</option>
+                    <option value="2">Poor ★★☆☆☆</option>
+                    <option value="1">Very Poor ★☆☆☆☆</option>
+                </select>
+
+                <textarea name="review_text" placeholder="Write your review..." required></textarea>
+
+                <button type="submit">Submit Review</button>
+            </form>
+            {% else %}
+            <p>Please <a href="{% url 'login' %}">login</a> to leave a review.</p>
+            {% endif %}
+
+        </div>
+      <div class="review-separator"></div><!-- END FLEX -->
+
+        <!-- ⭐ Review List -->
+        <div class="review-list">
+            {% for review in reviews %}
+            <div class="review-item">
+
+<div class="review-avatar">
+    {% if review.user.profile.avatar.name %}
+        <img src="{{ review.user.profile.avatar.url }}" alt="User">
+    {% else %}
+        <div class="initials-avatar">
+            {{ review.user.profile.first_name|first }}{{ review.user.profile.last_name|first }}
+        </div>
+    {% endif %}
+</div>
+
+
+
+
+                <div class="review-content">
+                    <h4>{{ review.user.username }}</h4>
+
+                    <div class="stars">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= review.rating %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <p>{{ review.comment }}</p>
+                    <small>{{ review.created_at|date:"M d, Y" }}</small>
+                </div>
+            </div>
+            {% empty %}
+            <p>No reviews yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+
+{% endblock %}
