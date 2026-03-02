@@ -2,16 +2,17 @@
 {% load static %}
 
 {% block content %}
+
 <div class="order-detail-container">
 
     <!-- Header -->
-    <div class="order-header">
+    <header class="order-header">
         <h2>Order #{{ order.id }}</h2>
         <p class="order-date">Placed on {{ order.created_at|date:"F d, Y" }}</p>
-    </div>
+    </header>
 
-    <!-- Summary Box -->
-    <div class="order-summary-box">
+    <!-- Summary -->
+    <section class="order-summary-box">
         <h3>Order Summary</h3>
 
         <div class="summary-row">
@@ -23,17 +24,17 @@
             <span>Items:</span>
             <strong>{{ order.items.count }}</strong>
         </div>
-    </div>
+    </section>
 
-    <!-- Items List -->
-    <div class="order-items">
+    <!-- Items -->
+    <section class="order-items">
         <h3>Items in this Order</h3>
 
         {% for item in order.items.all %}
         <div class="order-item">
             <div class="item-info">
-                <h4>{{ item.product.title }}</h4>
-                <p>Quantity: {{ item.quantity }}</p>
+                <h4 class="item-title">{{ item.product.title }}</h4>
+                <p class="item-qty">Quantity: {{ item.quantity }}</p>
             </div>
 
             <div class="item-price">
@@ -41,9 +42,10 @@
             </div>
         </div>
         {% endfor %}
-    </div>
+    </section>
 
     <a href="{% url 'profile' %}" class="back-btn">Back to Profile</a>
+
 </div>
 
 {% endblock %}
